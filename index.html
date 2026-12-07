@@ -3,45 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harfino – Privacy Policy / Datenschutzerklärung / Gizlilik Politikası / Politique de confidentialité</title>
+<title>Harfabet – Privacy Policy</title>
+<meta name="description" content="Privacy policy of the children's app Harfabet: no personal data, no internet access, no ads. Available in English, German, Turkish and French.">
+<meta name="theme-color" content="#0E1446">
+<link rel="preload" href="assets/fredoka-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --night:#0E1446; --indigo:#1A237E; --gold:#FFD54F; --gold-deep:#FFB300; --moon:#FFF8E1; }
+  @font-face { font-family:"Fredoka"; font-weight:600; font-display:swap; src:url("assets/fredoka-semibold.woff2") format("woff2"); }
+  @font-face { font-family:"Fredoka"; font-weight:700; font-display:swap; src:url("assets/fredoka-bold.woff2") format("woff2"); }
+
+  :root {
+    --night:#0E1446; --indigo:#1A237E; --dusk:#303F9F;
+    --gold:#FFD54F; --amber:#FFB300; --moon:#FFF8E1; --mist:#C5CAF0;
+    --round:"Fredoka", "Segoe UI", system-ui, sans-serif;
+    --text:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.6;
-         color:var(--moon); background:linear-gradient(180deg,var(--night),var(--indigo)) fixed; }
-  main { max-width:760px; margin:0 auto; padding:24px 20px 64px; }
-  header { text-align:center; padding:16px 0 8px; }
-  h1 { color:var(--gold); font-size:1.7rem; margin:0 0 4px; }
-  nav { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:16px 0 8px; }
-  nav a { color:var(--night); background:var(--gold); padding:6px 14px; border-radius:999px;
-          text-decoration:none; font-weight:600; }
-  nav a:hover, nav a:focus { background:var(--gold-deep); }
-  section { background:rgba(0,0,0,.28); border-radius:16px; padding:8px 24px 20px; margin-top:28px; }
-  h2 { color:var(--gold); margin-top:20px; }
-  h3 { color:var(--gold); font-size:1.05rem; margin:20px 0 4px; }
-  a { color:var(--gold); }
-  .date { opacity:.8; font-size:.95rem; }
-  .contact { white-space:pre-line; }
+  html { background:var(--night); }
+  body {
+    margin:0; color:var(--moon); font:1.0625rem/1.65 var(--text);
+    background:
+      radial-gradient(1.5px 1.5px at 12% 8%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 22%, #fff9 50%, transparent 51%),
+      radial-gradient(2px 2px at 78% 6%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 30%, #fff8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 40%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 62% 16%, #fff7 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 94% 52%, #fff6 50%, transparent 51%),
+      linear-gradient(180deg, var(--night) 0, var(--indigo) 60%, var(--dusk) 100%);
+    background-attachment:fixed;
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+  a { color:var(--gold); text-underline-offset:3px; }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; border-radius:8px; }
+
+  .hero { text-align:center; padding:40px 20px 8px; }
+  .lantern {
+    width:132px; height:auto; display:block; margin:0 auto;
+    filter:drop-shadow(0 0 28px #ffb30066) drop-shadow(0 0 6px #ffd54f88);
+    animation:float 5s ease-in-out infinite;
+  }
+  @keyframes float { 50% { transform:translateY(-8px); } }
+  .brand { font:700 clamp(2.6rem, 9vw, 3.6rem)/1 var(--round); color:var(--gold); margin:14px 0 0;
+           letter-spacing:.01em; text-shadow:0 4px 18px #0007; }
+
+  .langs { display:inline-flex; flex-wrap:wrap; justify-content:center; gap:4px; margin:24px 0 0;
+           padding:5px; border-radius:999px; background:#0E144699; box-shadow:inset 0 0 0 1.5px #FFD54F44; }
+  .langs a { font:600 1rem/1 var(--round); color:var(--moon); text-decoration:none;
+             padding:10px 18px; border-radius:999px; }
+  .langs a:hover { color:var(--gold); }
+  .langs a[aria-current="true"] { background:var(--gold); color:var(--night); }
+
+  main { width:100%; max-width:44rem; margin:0 auto; padding:8px 20px 40px; flex:1; }
+  .js .policy:not(.active) { display:none; }
+  .policy { padding-top:24px; }
+  .policy + .policy { border-top:1.5px dashed #FFD54F33; margin-top:40px; }
+  .js .policy + .policy { border:0; margin:0; }
+
+  h2 { font:700 1.9rem/1.2 var(--round); color:var(--moon); margin:0; text-align:center; }
+  .policy .date { text-align:center; color:var(--mist); margin:6px auto 28px; font-size:.95rem; max-width:none; }
+
+  .promise { list-style:none; margin:0 0 32px; padding:22px 24px; border-radius:24px;
+             background:linear-gradient(160deg, #FFD54F1f, #FFB3000d); box-shadow:inset 0 0 0 1.5px #FFD54F55; }
+  .promise li { display:flex; align-items:center; gap:14px; font:600 1.2rem/1.35 var(--round); color:var(--gold); }
+  .promise li + li { margin-top:12px; }
+  .promise svg { flex:none; width:22px; height:22px; fill:var(--gold); }
+
+  .policy p, .policy ul { max-width:64ch; }
+  .lead { font-size:1.125rem; }
+  h3 { font:600 1.25rem/1.3 var(--round); color:var(--gold); margin:30px 0 6px; }
+  ul { padding-left:1.2em; }
+  li { margin:4px 0; }
+  li::marker { color:var(--amber); }
+  address { font-style:normal; padding:16px 20px; border-radius:16px; background:#0E144680; line-height:1.7; }
+
+  footer { line-height:0; }
+  footer img { width:100%; height:auto; display:block; min-height:90px; object-fit:cover; object-position:center bottom; }
+
+  @media (max-width:480px) {
+    .langs a { padding:9px 13px; font-size:.95rem; }
+    .promise li { font-size:1.1rem; }
+  }
+  @media (prefers-reduced-motion:reduce) { .lantern { animation:none; } }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<main>
-<header>
-  <h1>Harfino</h1>
-  <nav aria-label="Language">
-    <a href="#en" hreflang="en">English</a>
-    <a href="#de" hreflang="de">Deutsch</a>
-    <a href="#tr" hreflang="tr">Türkçe</a>
-    <a href="#fr" hreflang="fr">Français</a>
+<header class="hero">
+  <img class="lantern" src="assets/mascot.webp" width="360" height="360" alt="">
+  <h1 class="brand">Harfabet</h1>
+  <nav class="langs" aria-label="Language / Sprache / Dil / Langue">
+    <a href="#en" hreflang="en" lang="en">English</a>
+    <a href="#de" hreflang="de" lang="de">Deutsch</a>
+    <a href="#tr" hreflang="tr" lang="tr">Türkçe</a>
+    <a href="#fr" hreflang="fr" lang="fr">Français</a>
   </nav>
 </header>
 
-<!-- ======================================================= ENGLISH -->
-<section id="en" lang="en">
-<h2>Privacy Policy</h2>
-<p class="date">Last updated: 6 December 2026</p>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5l2.9 7.1 7.6.6-5.8 5 1.8 7.4L12 17.6l-6.5 4 1.8-7.4-5.8-5 7.6-.6z"/></symbol>
+</svg>
 
-<p>Harfino is an app that helps children learn the Arabic alphabet. We built it so that children can
+<!-- ======================================================= ENGLISH -->
+<section class="policy" id="en" lang="en" data-title="Harfabet – Privacy Policy">
+<h2>Privacy Policy</h2>
+<p class="date">Last updated: 7 December 2026</p>
+
+<ul class="promise" aria-label="In short">
+  <li><svg aria-hidden="true"><use href="#star"/></svg>No personal data collected</li>
+  <li><svg aria-hidden="true"><use href="#star"/></svg>No internet access</li>
+  <li><svg aria-hidden="true"><use href="#star"/></svg>No ads, no tracking</li>
+</ul>
+
+<p class="lead">Harfabet is an app that helps children learn the Arabic alphabet. We built it so that children can
 play safely: <strong>the app does not collect, store on any server, share or sell any personal data.</strong></p>
 
 <h3>What the app does not do</h3>
@@ -85,20 +159,26 @@ right to lodge a complaint with a data protection supervisory authority.</p>
 <p>If this policy changes, the new version will be published on this page with a new date.</p>
 
 <h3>Contact</h3>
-<p class="contact">Pixellent Studio – Hüseyin Bilici
-c/o Online-Impressum.de #6541
-Europaring 90
-53757 Sankt Augustin
-Germany
-<a href="mailto:dev.pixellent@gmail.com">dev.pixellent@gmail.com</a></p>
+<address>Pixellent Studio – Hüseyin Bilici<br>
+c/o Online-Impressum.de #6541<br>
+Europaring 90<br>
+53757 Sankt Augustin<br>
+Germany<br>
+<a href="mailto:dev.pixellent@gmail.com">dev.pixellent@gmail.com</a></address>
 </section>
 
 <!-- ======================================================= DEUTSCH -->
-<section id="de" lang="de">
+<section class="policy" id="de" lang="de" data-title="Harfabet – Datenschutzerklärung">
 <h2>Datenschutzerklärung</h2>
-<p class="date">Stand: 6. Dezember 2026</p>
+<p class="date">Stand: 7. Dezember 2026</p>
 
-<p>Harfino ist eine App, mit der Kinder das arabische Alphabet lernen. Wir haben sie so gebaut, dass
+<ul class="promise" aria-label="Kurz gesagt">
+  <li><svg aria-hidden="true"><use href="#star"/></svg>Keine personenbezogenen Daten</li>
+  <li><svg aria-hidden="true"><use href="#star"/></svg>Kein Internetzugriff</li>
+  <li><svg aria-hidden="true"><use href="#star"/></svg>Keine Werbung, kein Tracking</li>
+</ul>
+
+<p class="lead">Harfabet ist eine App, mit der Kinder das arabische Alphabet lernen. Wir haben sie so gebaut, dass
 Kinder sicher spielen können: <strong>Die App erhebt keine personenbezogenen Daten, speichert keine auf
 Servern, gibt keine weiter und verkauft keine.</strong></p>
 
@@ -146,20 +226,26 @@ beschweren.</p>
 <p>Ändert sich diese Erklärung, wird die neue Fassung mit neuem Datum auf dieser Seite veröffentlicht.</p>
 
 <h3>Verantwortlicher und Kontakt</h3>
-<p class="contact">Pixellent Studio – Hüseyin Bilici
-c/o Online-Impressum.de #6541
-Europaring 90
-53757 Sankt Augustin
-Deutschland
-<a href="mailto:dev.pixellent@gmail.com">dev.pixellent@gmail.com</a></p>
+<address>Pixellent Studio – Hüseyin Bilici<br>
+c/o Online-Impressum.de #6541<br>
+Europaring 90<br>
+53757 Sankt Augustin<br>
+Deutschland<br>
+<a href="mailto:dev.pixellent@gmail.com">dev.pixellent@gmail.com</a></address>
 </section>
 
 <!-- ======================================================= TÜRKÇE -->
-<section id="tr" lang="tr">
+<section class="policy" id="tr" lang="tr" data-title="Harfabet – Gizlilik Politikası">
 <h2>Gizlilik Politikası</h2>
-<p class="date">Son güncelleme: 6 Aralık 2026</p>
+<p class="date">Son güncelleme: 7 Aralık 2026</p>
 
-<p>Harfino, çocukların Arap alfabesini öğrenmesine yardımcı olan bir uygulamadır. Çocukların
+<ul class="promise" aria-label="Kısaca">
+  <li><svg aria-hidden="true"><use href="#star"/></svg>Kişisel veri toplanmaz</li>
+  <li><svg aria-hidden="true"><use href="#star"/></svg>İnternet erişimi yok</li>
+  <li><svg aria-hidden="true"><use href="#star"/></svg>Reklam ve takip yok</li>
+</ul>
+
+<p class="lead">Harfabet, çocukların Arap alfabesini öğrenmesine yardımcı olan bir uygulamadır. Çocukların
 güvenle oynayabilmesi için tasarladık: <strong>Uygulama hiçbir kişisel veri toplamaz, sunucularda saklamaz,
 paylaşmaz ve satmaz.</strong></p>
 
@@ -205,20 +291,26 @@ iletişime geçebilirsiniz. Ayrıca bir veri koruma denetim makamına şikâyett
 <p>Bu politika değişirse yeni sürüm, yeni tarihle bu sayfada yayımlanır.</p>
 
 <h3>İletişim</h3>
-<p class="contact">Pixellent Studio – Hüseyin Bilici
-c/o Online-Impressum.de #6541
-Europaring 90
-53757 Sankt Augustin
-Almanya
-<a href="mailto:dev.pixellent@gmail.com">dev.pixellent@gmail.com</a></p>
+<address>Pixellent Studio – Hüseyin Bilici<br>
+c/o Online-Impressum.de #6541<br>
+Europaring 90<br>
+53757 Sankt Augustin<br>
+Almanya<br>
+<a href="mailto:dev.pixellent@gmail.com">dev.pixellent@gmail.com</a></address>
 </section>
 
 <!-- ======================================================= FRANÇAIS -->
-<section id="fr" lang="fr">
+<section class="policy" id="fr" lang="fr" data-title="Harfabet – Politique de confidentialité">
 <h2>Politique de confidentialité</h2>
-<p class="date">Dernière mise à jour : 6 décembre 2026</p>
+<p class="date">Dernière mise à jour : 7 décembre 2026</p>
 
-<p>Harfino est une application qui aide les enfants à apprendre l'alphabet arabe. Nous l'avons
+<ul class="promise" aria-label="En bref">
+  <li><svg aria-hidden="true"><use href="#star"/></svg>Aucune donnée personnelle collectée</li>
+  <li><svg aria-hidden="true"><use href="#star"/></svg>Aucun accès à Internet</li>
+  <li><svg aria-hidden="true"><use href="#star"/></svg>Ni publicité, ni suivi</li>
+</ul>
+
+<p class="lead">Harfabet est une application qui aide les enfants à apprendre l'alphabet arabe. Nous l'avons
 conçue pour que les enfants puissent jouer en toute sécurité : <strong>l'application ne collecte aucune donnée
 personnelle, n'en stocke aucune sur un serveur, n'en partage et n'en vend aucune.</strong></p>
 
@@ -266,13 +358,58 @@ d'une autorité de contrôle (en France : la CNIL).</p>
 <p>Si cette politique change, la nouvelle version sera publiée sur cette page avec une nouvelle date.</p>
 
 <h3>Contact</h3>
-<p class="contact">Pixellent Studio – Hüseyin Bilici
-c/o Online-Impressum.de #6541
-Europaring 90
-53757 Sankt Augustin
-Allemagne
-<a href="mailto:dev.pixellent@gmail.com">dev.pixellent@gmail.com</a></p>
+<address>Pixellent Studio – Hüseyin Bilici<br>
+c/o Online-Impressum.de #6541<br>
+Europaring 90<br>
+53757 Sankt Augustin<br>
+Allemagne<br>
+<a href="mailto:dev.pixellent@gmail.com">dev.pixellent@gmail.com</a></address>
 </section>
 </main>
+
+<footer><img src="assets/skyline.webp" width="1536" height="255" alt=""></footer>
+
+<script>
+(function () {
+  var sections = document.querySelectorAll(".policy");
+  var links = document.querySelectorAll(".langs a");
+  var ids = Array.prototype.map.call(sections, function (s) { return s.id; });
+
+  function pick() {
+    var hash = location.hash.slice(1);
+    if (ids.indexOf(hash) >= 0) return hash;
+    var prefs = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < prefs.length; i++) {
+      var code = String(prefs[i]).slice(0, 2).toLowerCase();
+      if (ids.indexOf(code) >= 0) return code;
+    }
+    return "en";
+  }
+
+  function show(id) {
+    sections.forEach(function (s) { s.classList.toggle("active", s.id === id); });
+    links.forEach(function (a) { a.setAttribute("aria-current", a.hash === "#" + id ? "true" : "false"); });
+    var current = document.getElementById(id);
+    document.documentElement.lang = id;
+    document.title = current.getAttribute("data-title");
+  }
+
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var id = a.hash.slice(1);
+      history.replaceState(null, "", "#" + id);
+      show(id);
+    });
+  });
+  window.addEventListener("hashchange", function () { show(pick()); });
+  show(pick());
+  // Der Sprachanker (#de) soll nur die Sprache wählen, nicht an den Abschnitt scrollen und den Kopf verstecken.
+  if (location.hash) {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.addEventListener("load", function () { window.scrollTo(0, 0); });
+  }
+})();
+</script>
 </body>
 </html>
